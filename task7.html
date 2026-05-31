@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2> Community Event Organizer</h2>
+    <video
+    width="500px",
+    controls
+    oncanplay="videoMessage()">
+    <source src="video.mp4" type="video/mp4">
+    Your browser doesnt support video
+</video>
+<p id="videoDisplay"></p>
+<form>
+    NAme:
+    <input 
+    type="text",
+    id="nameField">
+    <br>
+    Feedback:
+    <textarea
+    id="feedback"></textarea>
+    <script>
+        function videoMessage(){
+            document.getElementById("videoDisplay").innerHTML="Video ready to play"
+            window.onbeforeunload=function(){
+                return "Please fill all details"
+            }
+        }
+    </script>
+
+</form>
+</body>
+</html>

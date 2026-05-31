@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2> Event Manager</h2>
+    <select
+    id="changeItem"
+    onchange="savePreference()">
+    <option value="">Select</option>
+    <option value="100">Music</option>
+    <option value="200">Art</option>
+</select>
+<button onclick="clearPreference()">Clear Preference</button>
+<script>
+    
+        // window.onload=function(){
+        //     let savedItem=localStorage.getItem("changeItem")
+        //     if(savedItem){
+        //         document.getElementById("changeItem").value=savedItem
+        //     }
+        // }
+    function savePreference(){
+        let saved=document.getElementById("changeItem").value
+        localStorage.setItem(
+            "eventType",
+            saved
+        )
+    }
+    function clearPreference(){
+        localStorage.clear()
+        sessionStorage.clear()
+        alert("Preferences cleared")
+    }
+</script>
+</body>
+</html>

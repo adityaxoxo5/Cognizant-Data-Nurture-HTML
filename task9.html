@@ -1,0 +1,30 @@
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<p id="result"></p>
+
+<script>
+
+function findLocation(){
+
+navigator.geolocation.getCurrentPosition(
+showPosition
+);
+
+}
+
+function showPosition(position){
+
+document.getElementById("result").innerHTML =
+
+"Latitude: " +
+position.coords.latitude +
+
+"<br>Longitude: " +
+
+position.coords.longitude;
+
+}
+
+</script>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Community Event Handler </h1>
+    Phone Number :
+    <input 
+    type="text",
+    id="phoneNumber",
+    onblur="ValidatePhone()">
+    <br><br> <br>
+
+    <p id = "phone"></p>
+
+    <select id="eventType",
+    onchange="showFee()">
+<option value="">Select</option>
+<option value="100">Music</option>
+<option value="200">Sports</option>
+<option value="150">Food</option>
+</select>
+
+<p id="fee"></p>
+
+<img
+src="./134202300434773317.jpg",
+alt="Show image",
+id="myImage",
+ondblclick="enlargeImage()">
+
+Feedback:
+<textarea
+id="feedback",
+rows="5",
+cols="30",
+onkeyup="countChars()"></textarea>
+
+<p id="count">0</p>
+
+<button onclick="showConfirmation()">Submit</button>
+
+<p id="confirm"></p>
+
+
+
+<script>
+    function ValidatePhone(){
+        let phone= document.getElementById("phoneNumber").value
+        if(phone.length !=10){
+            document.getElementById("phone").innerHTML="Invalid number"
+        }
+        else{
+            document.getElementById("phone").innerHTML= "Valid number"
+        }
+    }
+
+    function showFee(){
+        let fee = document.getElementById("eventType").value
+        document.getElementById("fee").innerHTML="Fee is :"+fee
+    }
+    function enlargeImage(){
+        let img=document.getElementById("myImage")
+        img.style.width="400px";
+    }
+    function countChars(){
+        let text=document.getElementById("feedback").value
+        document.getElementById("count").innerHTML=text.length
+    }
+    function showConfirmation(){
+        document.getElementById("confirm").innerHTML="Submitted"
+    }
+</script>
+</body>
+</html>
